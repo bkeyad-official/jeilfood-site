@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>제일푸드시스템 관리시스템</title>
+<meta name="theme-color" content="#14284B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="제일푸드시스템">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+html,body{margin:0;height:100%;background:#14284B;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#F3F4F6;opacity:0;transition:opacity .35s}
+iframe.on{opacity:1}
+#sp{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .35s;z-index:2}
+#sp.off{opacity:0;pointer-events:none}
+#sp i{display:block;width:44px;height:3px;background:#C9A45C;border-radius:2px;margin-bottom:22px}
+#sp b{font-size:26px;font-weight:800;letter-spacing:-.01em}
+#sp span{margin-top:8px;font-size:14px;color:#C9A45C;font-weight:600;letter-spacing:.3em}
+#sp em{display:flex;gap:6px;margin-top:34px}
+#sp em u{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);animation:p 1s infinite}
+#sp em u:nth-child(2){animation-delay:.15s}#sp em u:nth-child(3){animation-delay:.3s}
+@keyframes p{50%{background:#fff}}
+#msg{margin-top:28px;font-size:15px;line-height:1.7;text-align:center;color:#D7DEEA;padding:0 24px}
+</style>
+</head>
+<body>
+<div id="sp"><i></i><b>제일푸드시스템</b><span id="sub">관리시스템</span><em id="dots"><u></u><u></u><u></u></em><div id="msg" hidden>올바르지 않은 링크예요.<br>받으신 링크를 다시 눌러 주세요.</div></div>
+<script>
+(function(){
+  var APP='https://script.google.com/macros/s/AKfycbyZCHPVtv0FjDE1srBPtTe2R7BaDIJO38TRBe5qyhP1xFVtPfYdUWf4_BSwjDIPhoLLmw/exec';
+  var q=new URLSearchParams(location.search), keep=null;
+  var ok={k:/^[0-9a-f]{16}$/,adm:/^[0-9a-f]{20}$/,reg:/^[0-9a-f]{14}$/,board:/^[0-9a-f]{16}$/};
+  var mode=Object.keys(ok).find(function(n){return q.get(n)&&ok[n].test(q.get(n));});
+  try{
+    if(mode){ keep=mode+'='+q.get(mode); localStorage.setItem('jf_m_last',keep); }
+    else { keep=localStorage.getItem('jf_m_last')||''; mode=keep.split('=')[0]; if(!ok[mode]||!ok[mode].test(keep.split('=')[1]||'')){ mode=null; } }
+  }catch(e){ if(mode) keep=mode+'='+q.get(mode); }
+  var sub={k:'식수 입력',adm:'관리시스템',reg:'거래처 등록',board:'조리실 식수판'};
+  if(!mode){ document.getElementById('dots').hidden=true; document.getElementById('msg').hidden=false; return; }
+  document.getElementById('sub').textContent=sub[mode];
+  document.title='제일푸드시스템 '+sub[mode];
+  var src=APP+'?'+keep;
+  if(mode==='adm'){
+    var d='';
+    try{ d=localStorage.getItem('jf_dev')||''; if(!/^[0-9a-f]{24}$/.test(d)){ var a=new Uint8Array(12); crypto.getRandomValues(a); d=Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2);}).join(''); localStorage.setItem('jf_dev',d);} }catch(e){}
+    src+='&d='+d;
+  }
+  var f=document.createElement('iframe');
+  f.src=src; f.title='제일푸드시스템 '+sub[mode];
+  f.allow='clipboard-write; web-share; autoplay; screen-wake-lock';
+  f.onload=function(){ setTimeout(function(){ f.className='on'; document.getElementById('sp').className='off'; },250); };
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
