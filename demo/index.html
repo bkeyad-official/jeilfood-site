@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>제일푸드시스템 체험</title>
+<meta name="theme-color" content="#F2C230">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="체험용">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+html,body{margin:0;height:100%;background:#F2C230;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+#bar{position:fixed;left:0;right:0;top:0;height:30px;padding-top:env(safe-area-inset-top);background:#F2C230;color:#14284B;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:.02em;z-index:3}
+iframe{position:fixed;left:0;right:0;bottom:0;top:calc(30px + env(safe-area-inset-top));width:100%;height:calc(100% - 30px - env(safe-area-inset-top));border:0;background:#F3F4F6;opacity:0;transition:opacity .35s}
+iframe.on{opacity:1}
+#sp{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#14284B;transition:opacity .35s;z-index:2}
+#sp.off{opacity:0;pointer-events:none}
+#sp i{display:block;width:44px;height:3px;background:#14284B;border-radius:2px;margin-bottom:22px}
+#sp b{font-size:26px;font-weight:800}
+#sp span{margin-top:8px;font-size:14px;font-weight:700;letter-spacing:.3em}
+</style>
+</head>
+<body>
+<div id="bar">체험용 화면 · 실제 주문에 들어가지 않아요</div>
+<div id="sp"><i></i><b>제일푸드시스템</b><span>거래처 화면 체험</span></div>
+<script>
+(function(){
+  var f=document.createElement('iframe');
+  try{ f.credentialless=true; f.setAttribute('credentialless',''); }catch(e){}
+  f.src='https://script.google.com/macros/s/AKfycbyZCHPVtv0FjDE1srBPtTe2R7BaDIJO38TRBe5qyhP1xFVtPfYdUWf4_BSwjDIPhoLLmw/exec?k=demo';
+  f.title='제일푸드시스템 체험';
+  f.allow='clipboard-write; web-share';
+  f.onload=function(){ setTimeout(function(){ f.className='on'; document.getElementById('sp').className='off'; },250); };
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
