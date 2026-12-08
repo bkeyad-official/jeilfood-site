@@ -44,6 +44,8 @@ iframe.on{opacity:1}
   }catch(e){ if(mode) keep=mode+'='+q.get(mode); }
   var sub={k:'식수 입력',adm:'관리시스템',reg:'거래처 등록',board:'조리실 식수판'};
   if(!mode){ document.getElementById('dots').hidden=true; document.getElementById('msg').hidden=false; return; }
+  try{ var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(ios&&q.get(mode)){ var mf=document.querySelector('link[rel=manifest]'); if(mf) mf.parentNode.removeChild(mf); } }catch(e){}
   document.getElementById('sub').textContent=sub[mode];
   document.title='제일푸드시스템 '+sub[mode];
   var src=APP+'?'+keep;
