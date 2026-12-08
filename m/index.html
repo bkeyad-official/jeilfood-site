@@ -39,7 +39,7 @@ iframe.on{opacity:1}
   var ok={k:/^[0-9a-f]{16}$/,adm:/^[0-9a-f]{20}$/,reg:/^[0-9a-f]{14}$/,board:/^[0-9a-f]{16}$/};
   var mode=Object.keys(ok).find(function(n){return q.get(n)&&ok[n].test(q.get(n));});
   try{
-    if(mode){ keep=mode+'='+q.get(mode); localStorage.setItem('jf_m_last',keep); }
+    if(mode){ keep=mode+'='+q.get(mode); if(mode!=='reg') localStorage.setItem('jf_m_last',keep); }
     else { keep=localStorage.getItem('jf_m_last')||''; mode=keep.split('=')[0]; if(!ok[mode]||!ok[mode].test(keep.split('=')[1]||'')){ mode=null; } }
   }catch(e){ if(mode) keep=mode+'='+q.get(mode); }
   var sub={k:'식수 입력',adm:'관리시스템',reg:'거래처 등록',board:'조리실 식수판'};
@@ -55,6 +55,7 @@ iframe.on{opacity:1}
     src+='&d='+d;
   }
   var f=document.createElement('iframe');
+  try{ f.credentialless=true; f.setAttribute('credentialless',''); }catch(e){}
   f.src=src; f.title='제일푸드시스템 '+sub[mode];
   f.allow='clipboard-write; web-share; autoplay; screen-wake-lock';
   f.onload=function(){ setTimeout(function(){ f.className='on'; document.getElementById('sp').className='off'; },250); };
