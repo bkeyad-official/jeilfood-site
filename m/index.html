@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="제일푸드시스템">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest">
+<script>/* 삼성 인터넷은 앱 설치 설정이 있으면 설치 파일로 포장하다 구글 플레이 프로텍트에 막힘 → 삼성 인터넷에서는 설정을 빼서 단순 바로가기로 만들게 함 */if(!/SamsungBrowser/i.test(navigator.userAgent)){document.write('<link rel="manifest" href="manifest.webmanifest">');}</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
