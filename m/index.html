@@ -36,13 +36,13 @@ iframe.on{opacity:1}
 (function(){
   var APP='https://script.google.com/macros/s/AKfycbyZCHPVtv0FjDE1srBPtTe2R7BaDIJO38TRBe5qyhP1xFVtPfYdUWf4_BSwjDIPhoLLmw/exec';
   var q=new URLSearchParams(location.search), keep=null;
-  var ok={k:/^[0-9a-f]{16}$/,adm:/^[0-9a-f]{20}$/,reg:/^[0-9a-f]{14}$/,board:/^[0-9a-f]{16}$/};
+  var ok={k:/^[0-9a-f]{16}$/,adm:/^[0-9a-f]{20}$/,reg:/^[0-9a-f]{14}$/,board:/^[0-9a-f]{16}$/,sp:/^[0-9a-f]{18}$/};
   var mode=Object.keys(ok).find(function(n){return q.get(n)&&ok[n].test(q.get(n));});
   try{
     if(mode){ keep=mode+'='+q.get(mode); if(mode!=='reg') localStorage.setItem('jf_m_last',keep); }
     else { keep=localStorage.getItem('jf_m_last')||''; mode=keep.split('=')[0]; if(!ok[mode]||!ok[mode].test(keep.split('=')[1]||'')){ mode=null; } }
   }catch(e){ if(mode) keep=mode+'='+q.get(mode); }
-  var sub={k:'식수 입력',adm:'관리시스템',reg:'거래처 등록',board:'조리실 식수판'};
+  var sub={k:'식수 입력',adm:'관리시스템',reg:'거래처 등록',board:'조리실 식수판',sp:'거래명세서 올리기'};
   if(!mode){ document.getElementById('dots').hidden=true; document.getElementById('msg').hidden=false; return; }
   try{ var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
     if(ios&&q.get(mode)){ var mf=document.querySelector('link[rel=manifest]'); if(mf) mf.parentNode.removeChild(mf); } }catch(e){}
@@ -60,6 +60,14 @@ iframe.on{opacity:1}
   f.allow='clipboard-write; web-share; autoplay; screen-wake-lock';
   f.onload=function(){ setTimeout(function(){ f.className='on'; document.getElementById('sp').className='off'; },250); };
   document.body.appendChild(f);
+  /* 12/09 처음 화면 ↔ 식단표 ↔ 발주: 안쪽 화면이 보낸 신호를 받아 같은 틀 안에서 화면만 바꿈 (관리 링크에서만) */
+  if(mode==='adm'){ window.addEventListener('message',function(e){
+    var h=''; try{ h=new URL(e.origin).hostname; }catch(x){}
+    if(!/\.googleusercontent\.com$/.test(h)||!e.data||e.data.jf!=='nav') return;
+    var v=String(e.data.v||''); if(['','menu','order'].indexOf(v)<0) return;
+    try{ e.source.postMessage({jf:'ack'},e.origin); }catch(x){}
+    f.className=''; document.getElementById('sp').className=''; f.src=src+(v?'&v='+v:'');
+  }); }
 })();
 </script>
 </body>
