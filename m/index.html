@@ -64,7 +64,7 @@ iframe.on{opacity:1}
   if(mode==='adm'){ window.addEventListener('message',function(e){
     var h=''; try{ h=new URL(e.origin).hostname; }catch(x){}
     if(!/\.googleusercontent\.com$/.test(h)||!e.data||e.data.jf!=='nav') return;
-    var v=String(e.data.v||''); if(['','menu','order'].indexOf(v)<0) return;
+    var v=String(e.data.v||''); if(['','menu','order','car','pay','crew'].indexOf(v)<0) return;
     try{ e.source.postMessage({jf:'ack'},e.origin); }catch(x){}
     f.className=''; document.getElementById('sp').className=''; f.src=src+(v?'&v='+v:'');
   }); }
