@@ -322,3 +322,57 @@ form.form button.btn{width:100%;border:0;cursor:pointer;font-family:inherit;disp
  .assure-ph{margin:0 -28px 20px}.assure-ph img{height:150px}
 }
 @media(min-width:861px) and (max-width:1100px){.people{grid-template-columns:320px 1fr;gap:40px}.steplist li.hasph{grid-template-columns:120px 1fr 230px}.steplist .sph{width:200px;height:150px;margin-left:30px}}
+
+/* ===== 12/16: 전화 두 번호(휴대폰 크게·회사 작게) · 시식·견적 신청 페이지 ===== */
+.btn.line{border:1px solid rgba(255,255,255,.55);color:#fff}
+.htel{margin-top:22px;font-size:16px!important;color:#cfdcd4!important;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.htel a{color:#fff;font-weight:700;font-size:19px;letter-spacing:-.01em;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.35)}
+.htel a.sub{font-size:15px;font-weight:600;color:#cfdcd4}
+.tel2 span{font-size:13.5px;font-weight:400;color:var(--mute);margin-left:6px}
+footer a{color:inherit}
+.quick .q-tels{display:flex;flex-direction:column;background:var(--gold)}
+.quick a.q-tel{padding-bottom:3px}
+.quick a.q-tel2{background:var(--gold);color:#16231d;border-bottom:0;padding:0 18px 11px}
+.quick a.q-tel2 small{display:none}
+.quick a.q-tel2 b{font-size:13.5px;font-weight:600}
+/* 시식·견적 신청 */
+.req-hero{padding:170px 0 70px}
+.req-hero h1{margin-bottom:18px}
+.req{background:var(--cream);padding:0 0 110px}
+.reqrow{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:70px;align-items:start}
+.req form.form{margin-top:-36px;position:relative;z-index:2;box-shadow:0 18px 40px rgba(15,36,28,.10)}
+.req .assure p{font-size:16.5px;color:var(--g);font-weight:600}
+.f small{font-size:12.5px;color:#a79f90;margin-left:6px}
+fieldset.f{border:0;border-bottom:1px solid var(--line);padding:14px 0 16px;margin:0;min-width:0;color:var(--mute);font-size:13.5px}
+fieldset.f legend{padding:0;margin-bottom:10px;float:left;width:100%}
+.meals-pick label{display:inline-block;margin:0 8px 0 0;cursor:pointer}
+.meals-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.meals-pick i{display:block;font-style:normal;font-size:16px;color:var(--ink);border:1px solid #cfc7b6;padding:9px 18px;background:#fff}
+.meals-pick input:checked+i{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}
+.meals-pick input:focus-visible+i{outline:2px solid var(--gold);outline-offset:2px}
+.reqside{padding-top:54px}
+.reqside img{width:100%;height:250px;object-fit:cover;display:block;margin-bottom:34px}
+.reqside h2{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:26px;color:var(--g);letter-spacing:-.03em;margin-bottom:16px}
+.reqside ol{list-style:none;counter-reset:r;border-top:2px solid var(--g)}
+.reqside li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.65;color:#4c5550}
+.reqside li:before{content:counter(r,decimal-leading-zero);font-family:"Noto Serif KR","Noto Serif CJK KR",serif;color:var(--gold);font-size:18px}
+.reqtel{margin-top:30px;color:var(--mute);font-size:15px;line-height:1.7}
+.reqtel a{display:inline-block;font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:30px;font-weight:700;color:var(--g);margin-right:14px}
+.reqtel a.sub{font-family:inherit;font-size:17px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){
+ .htel{margin-top:18px}
+ .quick .q-tels{flex:1.15;min-width:0;background:var(--gold);border-right:1px solid rgba(0,0,0,.08)}
+ .quick a.q-tel{flex:none;padding:8px 0 0;border-right:0}
+ .quick a.q-tel b{font-size:14.5px}.quick a.q-tel b:after{content:none}
+ .quick a.q-tel2{flex:none;padding:0 0 7px;border-right:0}
+ .quick a.q-tel2 b{font-size:12px}
+ .quick a b{font-size:15px}
+ .quick a.q-kakao,.quick a.q-form{display:flex;align-items:center;justify-content:center}
+ .req-hero{padding:112px 0 64px}
+ .req{padding-bottom:70px}
+ .reqrow{grid-template-columns:1fr;gap:10px}
+ .req form.form{margin-top:-30px}
+ .reqside{padding-top:36px}.reqside img{height:190px}
+ .meals-pick label{margin:0 6px 8px 0}.meals-pick i{padding:10px 16px}
+ .reqtel a{font-size:26px;display:block;margin:4px 0 2px}
+}
