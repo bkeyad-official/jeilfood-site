@@ -1,8 +1,8 @@
 /* 급식 상담 신청: 적은 내용을 문자로 보냄 (휴대폰은 문자 앱, PC는 내용 복사) */
 (function(){
   /* 카카오톡 채널 주소가 나오면 아래 따옴표 안에 넣기만 하면 카톡 단추가 켜지고 문자 단추 자리를 대신함 (예: 'https://pf.kakao.com/_xxxx/chat') */
-  var KAKAO='';
-  if(KAKAO){var ks=document.querySelectorAll('.q-kakao'),ss=document.querySelectorAll('.q-sms');for(var a=0;a<ks.length;a++){ks[a].href=KAKAO;ks[a].target='_blank';ks[a].rel='noopener';ks[a].hidden=false;}for(var b=0;b<ss.length;b++)ss[b].hidden=true;}
+  var KAKAO='https://pf.kakao.com/_xagxhDX/chat';
+  if(KAKAO){var ks=document.querySelectorAll('.q-kakao'),ss=document.querySelectorAll('.q-sms');for(var a=0;a<ks.length;a++){ks[a].href=KAKAO;ks[a].target='_blank';ks[a].rel='noopener';ks[a].hidden=false;var kb=ks[a].querySelector('b');if(kb)kb.textContent='카카오톡 상담';var km=ks[a].querySelector('small');if(km)km.textContent='채팅 09~18시';}for(var b=0;b<ss.length;b++)ss[b].hidden=true;}
   var TEL='01083488416', TELD='010-8348-8416';
   var ua=navigator.userAgent, phone=/Android|iPhone|iPad|iPod/i.test(ua);
   var forms=document.querySelectorAll('form.form');
