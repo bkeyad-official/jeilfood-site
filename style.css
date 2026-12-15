@@ -177,3 +177,148 @@ footer .ins-f{color:#b5c4bb}
 @media(max-width:860px){.card p.ins{font-size:14.5px}}
 /* 휴대폰: 맨 아래 고정 버튼(전화 상담/상담 신청) 높이만큼 푸터 아래 여백 (11/27) */
 @media(max-width:860px){body{padding-bottom:0}footer{padding-bottom:calc(44px + 64px + env(safe-area-inset-bottom,0px))}}
+
+/* ===== 일괄 업그레이드 (2026-12-15) ===== */
+/* 첫 화면 사진 */
+.hero .ph{display:none!important}
+.hphoto{position:absolute;inset:0 0 0 50%;z-index:1}
+.hphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.hphoto:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--g) 0%,rgba(22,53,42,.55) 22%,rgba(22,53,42,0) 55%),linear-gradient(0deg,rgba(16,40,31,.7) 0%,rgba(16,40,31,0) 34%)}
+.hero .in{padding-top:176px}
+.hero .in>*{max-width:560px}
+.hero p.one{font-size:23px;line-height:1.5;color:#fff;font-weight:600;letter-spacing:-.02em;margin-bottom:18px;padding-left:16px;border-left:3px solid var(--gold)}
+.hero p{font-size:17px}
+.btns{align-items:center}
+.btn.ghost{border-color:transparent;padding-left:6px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.4)}
+/* 고민 */
+.worry{background:var(--paper);padding:120px 0 110px}
+.worry .wrap{display:grid;grid-template-columns:300px 1fr;gap:70px;align-items:start}
+.worry .wl{position:sticky;top:40px}
+.worry h2{font-size:46px;line-height:1.28;margin:18px 0 22px;letter-spacing:-.03em}
+.worry .wl p{color:var(--mute);font-size:16px;line-height:1.75}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--g)}
+.wc{padding:34px 34px 38px 0;border-bottom:1px solid var(--line)}
+.wc:nth-child(even){padding:34px 0 38px 34px;border-left:1px solid var(--line)}
+.wc q{display:block;quotes:none;font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:23px;line-height:1.45;font-weight:700;letter-spacing:-.03em;color:var(--g);margin-bottom:14px}
+.wc q:before{content:"“";color:var(--gold);margin-right:2px}.wc q:after{content:"”";color:var(--gold)}
+.wc p{font-size:15.5px;line-height:1.78;color:#4c5550}
+/* 운영 단계 */
+.steps{background:var(--g);color:#fff}
+.steps .head h2{color:#fff}.steps .head p{color:#a9bdb2}
+.steplist{list-style:none;counter-reset:s;border-top:1px solid rgba(255,255,255,.18)}
+.steplist li{display:grid;grid-template-columns:120px 1fr;gap:0;padding:30px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.steplist .sn{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:40px;line-height:1;color:var(--gold)}
+.steplist li>div{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:baseline}
+.steplist h3{font-size:23px;letter-spacing:-.02em;font-weight:700}
+.steplist p{font-size:16px;line-height:1.75;color:#cfdcd4}
+/* 운영 사례 */
+.cases{background:var(--cream)}
+.case{display:grid;grid-template-columns:380px 1fr;background:#fff;border:1px solid var(--line)}
+.case .cl{background:var(--g);color:#fff;padding:46px 40px}
+.case .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:5px 14px;font-size:14px;font-weight:700;letter-spacing:.08em}
+.case h3{font-size:32px;line-height:1.35;margin:22px 0 14px;letter-spacing:-.03em}
+.case .kind{color:#a9bdb2;font-size:15.5px}
+.case dl{padding:24px 44px}
+.case dl div{display:grid;grid-template-columns:110px 1fr;padding:22px 0;border-bottom:1px solid var(--line)}
+.case dl div:last-child{border:none}
+.case dt{font-weight:700;color:var(--g);font-size:15.5px}
+.case dd{font-size:16px;line-height:1.75;color:#4c5550}
+.cases .more{margin-top:26px;color:var(--mute);font-size:15.5px}
+/* 문의 폼 */
+form.form{display:block}
+.assure{border-left:3px solid var(--gold);padding:2px 0 2px 16px;margin-bottom:18px}
+.assure p{font-size:15px;line-height:1.7;color:#4c5550}
+.assure p.taste{color:var(--g);font-weight:700}
+label.f{display:block;padding:14px 0 10px;color:var(--mute);font-size:13.5px;cursor:text}
+label.f span{display:block;margin-bottom:6px}
+label.f input,label.f textarea{width:100%;border:0;outline:0;background:transparent;font:inherit;font-size:17px;color:var(--ink);resize:vertical}
+label.f input::placeholder{color:#b9b1a2}
+label.f:focus-within{border-bottom-color:var(--g)}
+label.f:focus-within span{color:var(--g)}
+form.form button.btn{width:100%;border:0;cursor:pointer;font-family:inherit;display:block;text-align:center;margin-top:26px;background:var(--g);color:#fff}
+.fmsg{margin-top:14px;font-size:15px;line-height:1.6;color:var(--g);font-weight:600}
+.fmsg:empty{display:none}
+.fmsg.err{color:#a3402b}
+.fnote{margin-top:14px;font-size:13.5px;line-height:1.6;color:var(--mute)}
+.fnote a,.tel2 a{text-decoration:underline;text-underline-offset:3px}
+/* 떠 있는 단추 */
+.quick{position:fixed;right:22px;bottom:22px;z-index:30;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(15,36,28,.22)}
+.quick a{display:block;min-width:168px;padding:12px 18px;background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.quick a small{display:block;font-size:11.5px;color:var(--mute);letter-spacing:.04em}
+.quick a b{font-size:16px;letter-spacing:-.01em}
+.quick a.q-tel{background:var(--gold);color:#16231d;border-bottom:0}.quick a.q-tel small{color:#4a3a1c}
+.quick a.q-form{background:var(--g);color:#fff;border-bottom:0}.quick a.q-form small{color:#a9bdb2}
+.quick a.q-sms{display:none}
+@media(max-width:860px){
+ .hphoto{position:relative;inset:auto;display:block;height:230px;order:2}
+ .hphoto:after{background:linear-gradient(180deg,var(--g) 0%,rgba(22,53,42,0) 30%)}
+ .hero{display:flex;flex-direction:column}.hero nav{order:0}.hero .in{order:1;padding:118px 20px 40px}.hero .stats{order:3}
+ .hero p.one{font-size:19px}.hero p{font-size:16px}
+ .btns{flex-wrap:wrap}.btn.gold{flex:1 1 100%;text-align:center}.btn.ghost{padding:6px 0}
+ .worry{padding:76px 0}.worry .wrap{grid-template-columns:1fr;gap:34px}.worry .wl{position:static}.worry h2{font-size:32px}.worry h2 br{display:none}
+ .wgrid{grid-template-columns:1fr}.wc,.wc:nth-child(even){padding:26px 0 28px;border-left:0}.wc q{font-size:20px}.wc p{font-size:16px}
+ .steplist li{grid-template-columns:54px 1fr;padding:24px 0}.steplist .sn{font-size:26px;padding-top:2px}
+ .steplist li>div{grid-template-columns:1fr;gap:8px}.steplist h3{font-size:20px}
+ .case{grid-template-columns:1fr}.case .cl{padding:32px 24px}.case h3{font-size:26px}.case dl{padding:8px 24px}.case dl div{grid-template-columns:1fr;gap:6px;padding:20px 0}
+ .quick{left:0;right:0;bottom:0;flex-direction:row;box-shadow:0 -6px 18px rgba(15,36,28,.14);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--g)}
+ .quick a,.quick a.q-sms{display:block;flex:1;min-width:0;text-align:center;padding:15px 0;border-bottom:0;border-right:1px solid rgba(0,0,0,.08)}
+ .quick a small{display:none}.quick a b{font-size:16px}
+ .quick a.q-tel b{font-size:0}.quick a.q-tel b:after{content:"전화 상담";font-size:16px}
+}
+@media(min-width:861px) and (max-width:1100px){.steplist li>div{grid-template-columns:1fr;gap:8px}.case{grid-template-columns:300px 1fr}}
+
+/* ===== 2차 (2026-12-15 저녁): 사진 자리 · 운영 사례 3건 · 카톡 자리 · 영상 자리 ===== */
+.hphoto img,.hphoto video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hphoto video{z-index:1}
+.hphoto:after{z-index:2}
+.tel a{color:inherit}
+/* 고민 배경 */
+.worry{position:relative;padding-top:0}
+.worry-bg{height:300px;overflow:hidden;position:relative;margin-bottom:90px}
+.worry-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.worry-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,253,248,0) 45%,var(--paper) 100%)}
+/* 전문 인력 */
+.people{display:grid;grid-template-columns:420px 1fr;gap:64px;align-items:end;margin-bottom:70px}
+.people img{width:100%;height:440px;object-fit:cover;object-position:50% 18%;display:block}
+.people h3{font-size:38px;line-height:1.32;letter-spacing:-.03em;margin:18px 0 20px}
+.people p{font-size:17px;line-height:1.8;color:#4c5550;max-width:520px;padding-bottom:8px}
+/* 운영 단계 사진 */
+.steplist li.hasph{grid-template-columns:120px 1fr 280px;gap:0;align-items:center}
+.steplist li.hasph>div{grid-template-columns:1fr;gap:10px}
+.steplist .sph{width:240px;height:170px;object-fit:cover;display:block;margin-left:40px}
+.steplist li.hasph .sn{align-self:start;padding-top:6px}
+/* 급식 서비스 사진 */
+.svc-ph{width:100%;height:520px;object-fit:cover;display:block}
+/* 특식 */
+.special{background:var(--paper);padding-top:0}
+.sgrid{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.25fr;gap:14px;align-items:end}
+.sgrid figure{position:relative}
+.sgrid img{width:100%;height:300px;object-fit:cover;display:block}
+.sgrid figure:nth-child(2) img,.sgrid figure:nth-child(3) img{height:240px}
+.sgrid figcaption{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:17px;color:var(--g);padding:12px 2px 0;border-top:2px solid var(--g);margin-top:12px}
+/* 운영 사례 3건 */
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--g);background:#fff}
+.cgrid article{padding:36px 34px 40px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cgrid article:last-child{border-right:0}
+.cgrid .tag{display:inline-block;border:1px solid var(--gold);color:#9a7335;padding:4px 12px;font-size:13px;font-weight:700;letter-spacing:.08em}
+.cgrid .where{margin:22px 0 6px;color:var(--mute);font-size:16px}
+.cgrid h3{font-size:30px;line-height:1.3;letter-spacing:-.03em;color:var(--g)}
+.cases .more{margin-top:26px;color:var(--ink);font-size:17px;font-weight:600}
+/* 안심 칸 사진 */
+.assure-ph{margin:0 -44px 24px}
+.assure-ph img{width:100%;height:190px;object-fit:cover;object-position:50% 30%;display:block}
+/* 카톡 단추 */
+.quick a.q-kakao{background:#fee500;color:#191600;border-bottom:0}.quick a.q-kakao small{color:#5c5200}
+.quick a[hidden]{display:none!important}
+@media(max-width:860px){
+ .hphoto{height:250px}
+ .worry-bg{height:150px;margin-bottom:44px}
+ .people{grid-template-columns:1fr;gap:26px;margin-bottom:40px}.people img{height:300px}.people h3{font-size:28px}.people p{font-size:16px}
+ .steplist li.hasph{grid-template-columns:54px 1fr;gap:0}
+ .steplist .sph{grid-column:2;width:100%;height:170px;margin:16px 0 0}
+ .svc-ph{height:260px}
+ .sgrid{grid-template-columns:1fr 1fr;gap:10px}.sgrid img,.sgrid figure:nth-child(2) img,.sgrid figure:nth-child(3) img{height:150px}.sgrid figcaption{font-size:15px;margin-top:8px;padding-top:8px}
+ .cgrid{grid-template-columns:1fr}.cgrid article{border-right:0;padding:26px 22px 28px}.cgrid h3{font-size:26px}.cgrid .where{margin-top:16px}
+ .assure-ph{margin:0 -28px 20px}.assure-ph img{height:150px}
+}
+@media(min-width:861px) and (max-width:1100px){.people{grid-template-columns:320px 1fr;gap:40px}.steplist li.hasph{grid-template-columns:120px 1fr 230px}.steplist .sph{width:200px;height:150px;margin-left:30px}}
