@@ -376,3 +376,22 @@ fieldset.f legend{padding:0;margin-bottom:10px;float:left;width:100%}
  .meals-pick label{margin:0 6px 8px 0}.meals-pick i{padding:10px 16px}
  .reqtel a{font-size:26px;display:block;margin:4px 0 2px}
 }
+
+/* 12/16: 블로그·인스타 바로가기 + 카카오톡 말풍선 (공식 앱 아이콘 그대로, 모서리만 앱처럼 둥글게) */
+.f-sns,.q-sns{display:flex;gap:8px}
+.f-sns a,.q-sns a{display:block;line-height:0;border-radius:22%;overflow:hidden}
+.f-sns img,.q-sns img{display:block;border-radius:22%}
+.f-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-bottom:10px}
+footer .f-top b{margin-bottom:0}
+.f-sns a{opacity:.92;transition:opacity .2s}.f-sns a:hover{opacity:1}
+.quick .q-sns{position:absolute;right:0;bottom:100%;margin-bottom:12px;padding:0}
+.quick .q-sns a{min-width:0;padding:0;border:0;background:none;box-shadow:0 4px 14px rgba(15,36,28,.25)}
+.quick .q-sns img{width:34px;height:34px}
+.quick a.q-kakao b{display:inline-flex;align-items:center;gap:6px}
+.quick a.q-kakao .k-ico{width:18px;height:18px;border-radius:22%;flex:none}
+@media(max-width:860px){
+ .quick .q-sns{right:12px;margin-bottom:10px}
+ .quick .q-sns a{flex:none;border-right:0}
+ .quick .q-sns img{width:36px;height:36px}
+ .quick a.q-kakao .k-ico{width:17px;height:17px}
+}
