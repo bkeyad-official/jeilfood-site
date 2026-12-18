@@ -395,3 +395,5 @@ footer .f-top b{margin-bottom:0}
  .quick .q-sns img{width:36px;height:36px}
  .quick a.q-kakao .k-ico{width:17px;height:17px}
 }
+
+/* 로고 그림 (2026-12-18) */.logo img{display:block;height:46px;width:auto}@media(max-width:860px){.logo img{height:38px}}
