@@ -1,0 +1,70 @@
+.sys,.sys *{box-sizing:border-box}
+.sys button{font:inherit}
+.sys .list h3,.sys .list p,.sys .list{margin:0}
+.sys .stage{position:relative;background:#f2e8d3;border-radius:6px;overflow:hidden;height:min(420px,68vw)}
+.sys .world{position:absolute;left:0;top:0;height:100%;overflow:visible;transition:transform 1.4s cubic-bezier(.6,.05,.25,1)}
+.sys .sc{opacity:.28;transition:opacity .9s}
+.sys .sc.on{opacity:1}
+.sys .pause{position:absolute;left:12px;bottom:8px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(22,53,42,.82);cursor:pointer;display:grid;place-items:center}
+.sys .pause svg{width:16px;height:16px;fill:#fff}
+.sys .pause .pl{display:none}
+.sys.off .pause .pl{display:block}
+.sys.off .pause .ps{display:none}
+.sys .list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:22px}
+.sys .st{display:block;width:100%;background:none;border:0;color:#fff;text-align:left;font:inherit;cursor:pointer;opacity:.62;transition:opacity .3s}
+.sys .st h3{font-size:18px;letter-spacing:-.02em;font-weight:700;padding:14px 0 8px}
+.sys li.on .st{opacity:1}
+.sys .st:focus-visible,.sys .pause:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sys .bar{display:block;height:4px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden}
+.sys .bar i{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.sys li.done .bar i{transform:none}
+.sys li.on .bar i{animation:sys-fill var(--d) linear forwards}
+.sys.off li.on .bar i{animation:none;transform:none}
+.sys .list p{font-size:15px;line-height:1.7;color:#a9bdb2}
+.sys li.on p{color:#e3ebe5}
+@media(max-width:860px){.sys .stage{margin:0 -20px;border-radius:0;height:min(420px,72vw)}
+.sys .list{grid-template-columns:repeat(5,1fr);gap:0 6px;position:relative;padding-bottom:158px;margin-top:6px}
+.sys .st{padding:14px 0}
+.sys .st h3{position:absolute;left:0;right:0;top:44px;font-size:21px;padding:0;visibility:hidden}
+.sys .list p{position:absolute;left:0;right:0;top:82px;font-size:16px;visibility:hidden;opacity:0;transition:opacity .4s}
+.sys li.on h3,.sys li.on p{visibility:visible;opacity:1}
+}
+.sys .truck{transition:transform 1.4s cubic-bezier(.6,.05,.25,1)}
+.sys .chip{opacity:0}
+.sys .on .chip{animation:sys-pop .4s forwards}
+.sys .on .pen{animation:sys-pen 1.1s ease-in-out infinite alternate}
+.sys .on .hop{animation:sys-hop 2.2s .7s cubic-bezier(.4,0,.3,1) forwards}
+.sys .stm{opacity:0}
+.sys .on .stm{animation:sys-stm 1.9s linear infinite}
+.sys .on .ladle{animation:sys-stir 1.2s ease-in-out infinite alternate}
+.sys .on .toss{animation:sys-toss .9s ease-in-out infinite alternate}
+.sys .on .fire{animation:sys-fire .24s linear infinite alternate}
+.sys .on .cloud{animation:sys-cloud 5s linear forwards}
+.sys .go .whl{animation:sys-spin .55s linear infinite}
+.sys .go .body{animation:sys-bob .32s ease-in-out infinite alternate}
+.sys .go .road{animation:sys-road .5s linear infinite}
+.sys .on .glow{animation:sys-glow 1.5s ease-in-out infinite alternate}
+.sys .tray{opacity:0}
+.sys .on .tray{animation:sys-pop .4s forwards}
+.sys .on .tray:nth-of-type(2){animation-delay:1s}
+.sys .on .tray:nth-of-type(3){animation-delay:1.4s}
+.sys .on .tray:nth-child(4){animation-delay:1.7s}
+.sys .on .tray:nth-child(5){animation-delay:2s}
+.sys .on .tray:nth-child(6){animation-delay:2.3s}
+.sys.off .world *{animation-play-state:paused!important}
+@keyframes sys-fill{to{transform:none}}
+@keyframes sys-pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sys-pen{to{transform:translate(-26px,16px)}}
+@keyframes sys-hop{0%{transform:none}45%{transform:translate(66px,-120px)}100%{transform:translate(110px,-8px)}}
+@keyframes sys-stm{0%{opacity:0;transform:translateY(12px)}35%{opacity:.95}100%{opacity:0;transform:translateY(-22px)}}
+@keyframes sys-stir{from{transform:translateX(-22px)}to{transform:translateX(16px)}}
+@keyframes sys-toss{to{transform:translateY(-20px)}}
+@keyframes sys-fire{to{opacity:.55}}
+@keyframes sys-cloud{to{transform:translateX(-70px)}}
+@keyframes sys-spin{to{transform:rotate(360deg)}}
+@keyframes sys-bob{to{transform:translateY(-2.5px)}}
+@keyframes sys-road{to{stroke-dashoffset:80}}
+@keyframes sys-glow{from{opacity:.45}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.sys .world,.sys .truck,.sys .sc{transition:none}
+.sys .world *,.sys .bar i{animation-duration:.01s!important;animation-iteration-count:1!important}
+}
