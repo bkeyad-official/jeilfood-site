@@ -1,0 +1,1 @@
+(function(){var e=[].slice.call(document.querySelectorAll('.wv'));if(!('IntersectionObserver'in window)){e.forEach(function(x){x.classList.add('on')});return}var o=new IntersectionObserver(function(a){a.forEach(function(x){x.target.classList.toggle('on',x.isIntersecting)})},{threshold:.3});e.forEach(function(x){o.observe(x)})})();

@@ -1,0 +1,22 @@
+.wc.wv{display:grid;grid-template-columns:112px 1fr;column-gap:26px;align-items:start}
+.wc.wv .wi{width:112px;height:112px;grid-row:1/3;display:block}.wc.wv q{align-self:end}.wc.wv p{align-self:start}
+.why{display:grid;grid-template-columns:1.12fr 1fr;grid-template-rows:auto auto;gap:22px}
+.wc.wv q{text-wrap:balance}.wy h3{font-size:23px;line-height:1.4;letter-spacing:-.02em;margin-bottom:10px}.wy p{font-size:16px;line-height:1.72;color:var(--mute)}
+.wy-a{grid-row:1/3;position:relative;min-height:560px;background:var(--g)}.wy-a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.wy-a>div{position:absolute;left:0;right:0;bottom:0;padding:110px 34px 32px;background:linear-gradient(180deg,rgba(16,38,30,0),rgba(16,38,30,.9) 62%)}.wy-a h3{color:#fff}.wy-a p{color:#dfe8e2}
+.wy-b,.wy-c{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:center;padding:26px 30px}.wy-b{background:var(--g)}.wy-b h3{color:#fff}.wy-b p{color:#c3d1c9}.wy-c{background:#ecd9b0}.wy-c p{color:#5d5340}.wy svg[aria-hidden]{display:block;width:100%;height:auto}
+.wy .ins{display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);font-size:15px;font-weight:600;color:#fff}.wy .ins svg{width:18px!important;height:18px!important;flex:none;margin-top:4px;color:var(--gold)}.wy .ins .nw{white-space:nowrap}
+@media(max-width:1000px) and (min-width:861px){.wy-b,.wy-c{grid-template-columns:130px 1fr;padding:22px}}
+@media(max-width:860px){.wc.wv{grid-template-columns:84px 1fr;column-gap:18px;align-items:center}.wc.wv .wi{width:84px;height:84px;grid-row:1}.wc.wv q{align-self:center;margin:0}.wc.wv p{grid-column:1/3;margin-top:14px}
+.why{display:block;margin:0 -20px}.wy-a{min-height:0;height:430px}.wy-a>div{padding:100px 24px 28px}.wy h3{font-size:22px}
+.wy-b,.wy-c{grid-template-columns:1fr;gap:18px;padding:36px 24px 40px}.wy-b>svg{max-width:250px;margin:0 auto}.wy-c>svg{max-width:290px;margin:0 auto}}
+.wv .a-stm{opacity:0}.wv.on .a-stm{animation:t-stm 2.2s linear infinite}.wv.on .a-led{animation:t-led 1.1s ease-in-out infinite alternate}
+.a-in{opacity:0}.wv.on .a-out{animation:t-out 4s infinite}.wv.on .a-in{animation:t-in 4s infinite}
+.a-m{fill:#c9b588}.a-arc{transform-origin:60px 92px}.wv.on .a-arc{animation:t-arc 6s ease-in-out infinite}.wv.on .a-m{animation:t-m 6s infinite}.m1{animation-delay:-.3s!important}.m2{animation-delay:1.1s!important}.m3{animation-delay:2.4s!important}.m4{animation-delay:3.6s!important}
+.wv.on .a-spoon{animation:t-spoon 1.6s ease-in-out infinite alternate}
+.a-ck{stroke-dasharray:1;stroke-dashoffset:1}.wv.on .a-ck{animation:t-ck .45s ease-out forwards}.wv.on .a-pen2{animation:t-pen2 2.6s .4s ease-in-out both}
+@keyframes t-stm{0%{opacity:0;transform:translateY(8px)}35%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}@keyframes t-led{to{opacity:.3}}
+@keyframes t-out{0%,30%{opacity:1;transform:none}42%,92%{opacity:0;transform:translateY(-9px)}100%{opacity:1;transform:none}}@keyframes t-in{0%,38%{opacity:0;transform:translateY(9px)}50%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes t-arc{0%,4%{transform:none}30%{transform:rotate(60deg)}52%{transform:rotate(120deg)}76%,92%{transform:rotate(180deg);opacity:1}96%{transform:rotate(180deg);opacity:0}98%{transform:none;opacity:0}100%{transform:none}}@keyframes t-m{0%,18%{fill:#2f6b4f}30%,100%{fill:#c9b588}}
+@keyframes t-spoon{to{transform:translate(6px,-9px)}}@keyframes t-ck{to{stroke-dashoffset:0}}@keyframes t-pen2{from{transform:translate(-104px,-82px)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.wv *{animation:none!important}.a-ck{stroke-dashoffset:0}.a-stm{opacity:.8!important}}
