@@ -23,7 +23,7 @@
 .sys .list p{font-size:15px;line-height:1.7;color:#a9bdb2}
 .sys li.on p{color:#e3ebe5}
 @media(max-width:860px){.sys .stage{margin:0 -20px;border-radius:0;height:min(420px,72vw)}
-.sys .list{grid-template-columns:repeat(5,1fr);gap:0 6px;position:relative;padding-bottom:158px;margin-top:6px}
+.sys .list{grid-template-columns:repeat(5,1fr);gap:0 6px;position:relative;padding-bottom:142px;margin-top:6px}
 .sys .st{padding:14px 0}
 .sys .st h3{position:absolute;left:0;right:0;top:44px;font-size:21px;padding:0;visibility:hidden}
 .sys .list p{position:absolute;left:0;right:0;top:82px;font-size:16px;visibility:hidden;opacity:0;transition:opacity .4s}
@@ -68,3 +68,5 @@
 @media(prefers-reduced-motion:reduce){.sys .world,.sys .truck,.sys .sc{transition:none}
 .sys .world *,.sys .bar i{animation-duration:.01s!important;animation-iteration-count:1!important}
 }
+.svc-ph.tray-ph{height:auto;object-fit:contain;mix-blend-mode:multiply}
+@media(max-width:860px){#steps{padding-bottom:26px}.svc-ph.tray-ph{width:min(100%,430px);height:auto;margin:-20px auto 0}}
