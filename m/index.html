@@ -28,6 +28,12 @@ iframe.on{opacity:1}
 #sp em u:nth-child(2){animation-delay:.15s}#sp em u:nth-child(3){animation-delay:.3s}
 @keyframes p{50%{background:#fff}}
 #msg{margin-top:28px;font-size:15px;line-height:1.7;text-align:center;color:#D7DEEA;padding:0 24px}
+#old{position:fixed;inset:0;z-index:3;background:#F3F4F6;transition:opacity .35s}
+#old.off{opacity:0;pointer-events:none}
+#old iframe{position:absolute;opacity:.72;transition:none}
+#old p{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;display:flex;align-items:center;gap:6px;white-space:nowrap;padding:11px 18px;border-radius:999px;background:rgba(20,40,75,.94);color:#fff;font-size:13.5px;font-weight:600;letter-spacing:-.01em;box-shadow:0 8px 24px rgba(20,40,75,.28)}
+#old p u{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);animation:p 1s infinite}
+#old p u:nth-child(2){animation-delay:.15s}#old p u:nth-child(3){animation-delay:.3s;margin-right:4px}
 </style>
 </head>
 <body>
@@ -54,11 +60,37 @@ iframe.on{opacity:1}
     try{ d=localStorage.getItem('jf_dev')||''; if(!/^[0-9a-f]{24}$/.test(d)){ var a=new Uint8Array(12); crypto.getRandomValues(a); d=Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2);}).join(''); localStorage.setItem('jf_dev',d);} }catch(e){}
     src+='&d='+d;
   }
+  /* 12/31 거래처 식수 화면: 지난번에 본 화면을 먼저 보여 주고, 새 화면이 다 그려졌다는 신호가 오면 바꿈.
+     안쪽 화면이 보낸 것인지는 이번에 만든 번호로 확인. 지난 화면은 누를 수 없는 그림처럼만 보임(스크립트 안 돎) */
+  var tok='', snapKey='jf_snap_'+keep, old=null;
+  function show(){ f.className='on'; document.getElementById('sp').className='off';
+    if(old){ var w=old; old=null; w.className='off'; setTimeout(function(){ if(w.parentNode) w.parentNode.removeChild(w); },450); } }
+  function oldView(s){
+    var w=document.createElement('div'); w.id='old';
+    var o=document.createElement('iframe'); o.setAttribute('sandbox',''); o.setAttribute('aria-hidden','true'); o.tabIndex=-1; o.title='지난번 화면';
+    o.srcdoc='<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
+      '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data:">'+
+      '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">'+
+      '<style>'+String(s.css||'').replace(/<\/style/gi,'')+'</style><style>html{overflow:hidden}*{pointer-events:none!important}</style></head><body>'+String(s.html)+'</body></html>';
+    var n=document.createElement('p'); n.innerHTML='<u></u><u></u><u></u>지난번 화면이에요 · 새 화면을 받는 중';
+    w.appendChild(o); w.appendChild(n); return w;
+  }
+  if(mode==='k'){
+    try{ var rb=new Uint8Array(8); crypto.getRandomValues(rb); tok=Array.prototype.map.call(rb,function(x){return ('0'+x.toString(16)).slice(-2);}).join(''); src+='&t='+tok; }catch(e){ tok=''; }
+    try{ var sn=JSON.parse(localStorage.getItem(snapKey)||'null');
+      if(tok&&sn&&sn.html&&Date.now()-sn.at<4*864e5){ old=oldView(sn); document.body.appendChild(old); document.getElementById('sp').className='off'; } }catch(e){ old=null; }
+    window.addEventListener('message',function(e){
+      var h=''; try{ h=new URL(e.origin).hostname; }catch(x){}
+      if(!tok||!/\.googleusercontent\.com$/.test(h)||!e.data||e.data.tok!==tok) return;
+      if(e.data.jf==='ready') show();
+      else if(e.data.jf==='snap'){ try{ var c=String(e.data.css||''), b=String(e.data.html||''); if(b&&c.length+b.length<400000) localStorage.setItem(snapKey,JSON.stringify({at:Date.now(),css:c,html:b})); }catch(x){} }
+    });
+  }
   var f=document.createElement('iframe');
   try{ f.credentialless=true; f.setAttribute('credentialless',''); }catch(e){}
   f.src=src; f.title='제일푸드시스템 '+sub[mode];
   f.allow='clipboard-write; web-share; autoplay; screen-wake-lock';
-  f.onload=function(){ setTimeout(function(){ f.className='on'; document.getElementById('sp').className='off'; },250); };
+  f.onload=function(){ setTimeout(show, old?4000:250); };   /* 지난 화면을 보여 주는 동안은 '다 그렸다' 신호를 기다림(안 오면 4초 뒤 그냥 바꿈) */
   document.body.appendChild(f);
   /* 12/09 처음 화면 ↔ 식단표 ↔ 발주: 안쪽 화면이 보낸 신호를 받아 같은 틀 안에서 화면만 바꿈 (관리 링크에서만) */
   if(mode==='adm'){ window.addEventListener('message',function(e){
